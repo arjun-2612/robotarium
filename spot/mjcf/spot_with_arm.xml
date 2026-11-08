@@ -1,0 +1,296 @@
+<!--
+  Boston Dynamics Spot with the 6-DoF arm and an actuated gripper.
+
+  Derived from spot_badminton.xml, kept as a separate model: the racket is
+  removed, and the gripper's moving jaw (arm_f1x, arm_link_fngr) is added from
+  the URDF's commented-out joint/link. The grasping surfaces are box pads
+  (gripper_jaw_* on arm_link_wr1, gripper_finger_* on arm_link_fngr: a box plus
+  four corner spheres each)
+  rather than convex hulls of the jaw meshes, which squeeze a held object
+  sideways out of the jaws; the visual meshes are unchanged. Other collision
+  meshes stay unnamed, like the badminton model's.
+
+  Cameras (frontleft, frontright on body; hand on arm_link_wr1) take their
+  extrinsics/intrinsics from spot_cameras.xml.
+
+  No actuators or keyframe: mjlab defines both in Python
+  (circus_extensions/assets/spot.py).
+-->
+<mujoco model="spot_with_arm">
+  <compiler angle="radian" meshdir="assets"/>
+
+  <option integrator="implicitfast" cone="elliptic" impratio="100"/>
+
+  <visual>
+    <global ellipsoidinertia="true"/>
+  </visual>
+
+  <include file="spot_cameras.xml"/>
+
+<asset>
+    <material name="BlackAbs" rgba="0.1 0.1 0.1 1"/>
+    <material name="wrap" rgba="0.878431 0.666666 0.227450 1"/>
+
+    <mesh file="body_0.obj"/>
+    <mesh file="body_1.obj"/>
+    <mesh file="front_left_hip.obj"/>
+    <mesh file="front_left_upper_leg_0.obj"/>
+    <mesh file="front_left_upper_leg_1.obj"/>
+    <mesh file="front_left_lower_leg.obj"/>
+    <mesh file="front_right_hip.obj"/>
+    <mesh file="front_right_upper_leg_0.obj"/>
+    <mesh file="front_right_upper_leg_1.obj"/>
+    <mesh file="front_right_lower_leg.obj"/>
+    <mesh file="rear_left_hip.obj"/>
+    <mesh file="rear_left_upper_leg_0.obj"/>
+    <mesh file="rear_left_upper_leg_1.obj"/>
+    <mesh file="rear_left_lower_leg.obj"/>
+    <mesh file="rear_right_hip.obj"/>
+    <mesh file="rear_right_upper_leg_0.obj"/>
+    <mesh file="rear_right_upper_leg_1.obj"/>
+    <mesh file="rear_right_lower_leg.obj"/>
+    <mesh file="body_collision.obj"/>
+    <mesh file="left_upper_leg_collision.obj"/>
+    <mesh file="left_lower_leg_collision.obj"/>
+    <mesh file="right_upper_leg_collision.obj"/>
+    <mesh file="right_lower_leg_collision.obj"/>
+    <mesh name="arm_link_sh0_base_coll" file="arm_link_sh0_base.obj"/>
+    <mesh name="arm_link_sh0_left_motor_coll" file="arm_link_sh0_left_motor.obj"/>
+    <mesh name="arm_link_sh0_right_motor_coll" file="arm_link_sh0_right_motor.obj"/>
+    <mesh name="arm_link_hr0_coll" file="arm_link_hr0_coll.obj"/>
+    <mesh name="arm_link_el0_coll" file="arm_link_el0_coll.obj"/>
+    <mesh name="arm_link_el1_main_coll" file="arm_link_el1_main.obj"/>
+    <mesh name="arm_link_el1_lip_coll" file="arm_link_el1_lip.obj"/>
+    <mesh name="arm_link_wr0_coll" file="arm_link_wr0.obj"/>
+    <mesh name="arm_link_wr1_coll" file="arm_link_wr1.obj"/>
+    <mesh name="left_hinge_coll" file="left_hinge.obj"/>
+    <mesh name="right_hinge_coll" file="right_hinge.obj"/>
+    <mesh file="arm_link_sh0.obj"/>
+    <mesh file="arm_link_sh1_0.obj"/>
+    <mesh file="arm_link_sh1_1.obj"/>
+    <mesh file="arm_link_hr0.obj"/>
+    <mesh file="arm_link_el0.obj"/>
+    <mesh file="arm_link_el1_0.obj"/>
+    <mesh file="arm_link_el1_1.obj"/>
+    <mesh file="arm_link_wr0_0.obj"/>
+    <mesh file="arm_link_wr0_1.obj"/>
+    <mesh file="arm_link_wr1_0.obj"/>
+    <mesh file="arm_link_wr1_1.obj"/>
+    <mesh file="arm_link_fngr_0.obj"/>
+    <mesh file="arm_link_fngr_1.obj"/>
+  
+  </asset>
+
+  <default>
+    <default class="spot">
+      <geom solref="0.004 1"/>
+      <joint actuatorfrcrange="-1000 1000"/>
+      <position kp="500" kv="40" inheritrange="1"/>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0"/>
+      </default>
+      <default class="collision">
+        <geom group="3" type="mesh"/>
+        <default class="foot">
+          <geom type="sphere" size="0.036" pos="0 0 -0.3365" priority="1" condim="6" solimp="0.015 1 0.036"
+            friction="0.8 0.02 0.01"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <worldbody>
+    <light name="spotlight" mode="targetbodycom" target="body" pos="3 0 4" cutoff="30"/>
+    <body name="body" childclass="spot" pos="0 0 .75">
+      <light name="tracking" mode="trackcom" pos="0 0 2"/>
+      <freejoint name="freejoint"/>
+      <inertial pos="0.0063944 -9.81216e-05 0.000911379" mass="32.86" diaginertia="0.13144 0.13144 0.13144"/>
+      <geom mesh="body_0" material="BlackAbs" class="visual"/>
+      <geom mesh="body_1" material="wrap" class="visual"/>
+      <geom mesh="body_collision" class="collision"/>
+      <camera name="frontleft" class="spot_cam_frontleft"/>
+      <camera name="frontright" class="spot_cam_frontright"/>
+      <body name="fl_hip" pos="0.29785 0.055 0">
+        <inertial pos="-0.00537435 0.0128418 9.87523e-05" quat="1 1 -1 1" mass="1.68"
+          diaginertia="0.00226544 0.00211474 0.00181296"/>
+        <joint name="fl_hx" axis="1 0 0" range="-0.785398 0.785398"/>
+        <geom material="BlackAbs" mesh="front_left_hip" class="visual"/>
+        <body name="fl_uleg" pos="0 0.1108 0">
+          <inertial pos="0.00514237 -0.00243237 -0.121009" mass="2.34" diaginertia="0.0275596 0.0273549 0.00284815"/>
+          <joint name="fl_hy" axis="0 1 0" range="-0.898845 2.29511"/>
+          <geom mesh="front_left_upper_leg_0" material="wrap" class="visual"/>
+          <geom mesh="front_left_upper_leg_1" material="BlackAbs" class="visual"/>
+          <geom mesh="left_upper_leg_collision" class="collision"/>
+          <body name="fl_lleg" pos="0.025 0 -0.32">
+            <inertial pos="0.00225794 4.6076e-05 -0.180082" quat="1 0 0 1" mass="0.35"
+              diaginertia="0.00405032 0.00399902 0.00014934"/>
+            <joint name="fl_kn" axis="0 1 0" range="-2.7929 -0.254402"/>
+            <geom material="BlackAbs" mesh="front_left_lower_leg" class="visual"/>
+            <geom mesh="left_lower_leg_collision" class="collision"/>
+            <geom name="FL" class="foot"/>
+          </body>
+        </body>
+      </body>
+      <body name="fr_hip" pos="0.29785 -0.055 0">
+        <inertial pos="-0.00537435 -0.0128418 -9.87523e-05" quat="1 1 -1 1" mass="1.68"
+          diaginertia="0.00226544 0.00211474 0.00181296"/>
+        <joint name="fr_hx" axis="1 0 0" range="-0.785398 0.785398"/>
+        <geom material="BlackAbs" mesh="front_right_hip" class="visual"/>
+        <body name="fr_uleg" pos="0 -0.1108 0">
+          <inertial pos="0.00514237 0.00243237 -0.121009" mass="2.34" diaginertia="0.0275596 0.0273549 0.00284815"/>
+          <joint name="fr_hy" axis="0 1 0" range="-0.898845 2.24363"/>
+          <geom mesh="front_right_upper_leg_0" material="wrap" class="visual"/>
+          <geom mesh="front_right_upper_leg_1" material="BlackAbs" class="visual"/>
+          <geom mesh="right_upper_leg_collision" class="collision"/>
+          <body name="fr_lleg" pos="0.025 0 -0.32">
+            <inertial pos="0.00225794 4.6076e-05 -0.180082" quat="1 0 0 1" mass="0.35"
+              diaginertia="0.00405032 0.00399902 0.00014934"/>
+            <joint name="fr_kn" axis="0 1 0" range="-2.7929 -0.255648"/>
+            <geom material="BlackAbs" mesh="front_right_lower_leg" class="visual"/>
+            <geom mesh="right_lower_leg_collision" class="collision"/>
+            <geom name="FR" class="foot"/>
+          </body>
+        </body>
+      </body>
+      <body name="hl_hip" pos="-0.29785 0.055 0">
+        <inertial pos="0.00537435 0.0128418 -9.87523e-05" quat="1 1 -1 1" mass="1.68"
+          diaginertia="0.00226544 0.00211474 0.00181296"/>
+        <joint name="hl_hx" axis="1 0 0" range="-0.785398 0.785398"/>
+        <geom material="BlackAbs" mesh="rear_left_hip" class="visual"/>
+        <body name="hl_uleg" pos="0 0.1108 0">
+          <inertial pos="0.00514237 -0.00243237 -0.121009" mass="2.34" diaginertia="0.0275596 0.0273549 0.00284815"/>
+          <joint name="hl_hy" axis="0 1 0" range="-0.898845 2.29511"/>
+          <geom mesh="rear_left_upper_leg_0" material="wrap" class="visual"/>
+          <geom mesh="rear_left_upper_leg_1" material="BlackAbs" class="visual"/>
+          <geom mesh="left_upper_leg_collision" class="collision"/>
+          <body name="hl_lleg" pos="0.025 0 -0.32">
+            <inertial pos="0.00225794 4.6076e-05 -0.180082" quat="1 0 0 1" mass="0.35"
+              diaginertia="0.00405032 0.00399902 0.00014934"/>
+            <joint name="hl_kn" axis="0 1 0" range="-2.7929 -0.247067"/>
+            <geom material="BlackAbs" mesh="rear_left_lower_leg" class="visual"/>
+            <geom mesh="left_lower_leg_collision" class="collision"/>
+            <geom name="HL" class="foot"/>
+          </body>
+        </body>
+      </body>
+      <body name="hr_hip" pos="-0.29785 -0.055 0">
+        <inertial pos="0.00537435 -0.0128418 9.87523e-05" quat="1 1 -1 1" mass="1.68"
+          diaginertia="0.00226544 0.00211474 0.00181296"/>
+        <joint name="hr_hx" axis="1 0 0" range="-0.785398 0.785398"/>
+        <geom material="BlackAbs" mesh="rear_right_hip" class="visual"/>
+        <body name="hr_uleg" pos="0 -0.1108 0">
+          <inertial pos="0.00514237 0.00243237 -0.121009" mass="2.34" diaginertia="0.0275596 0.0273549 0.00284815"/>
+          <joint name="hr_hy" axis="0 1 0" range="-0.898845 2.29511"/>
+          <geom mesh="rear_right_upper_leg_0" material="wrap" class="visual"/>
+          <geom mesh="rear_right_upper_leg_1" material="BlackAbs" class="visual"/>
+          <geom mesh="right_upper_leg_collision" class="collision"/>
+          <body name="hr_lleg" pos="0.025 0 -0.32">
+            <inertial pos="0.00225794 4.6076e-05 -0.180082" quat="1 0 0 1" mass="0.35"
+              diaginertia="0.00405032 0.00399902 0.00014934"/>
+            <joint name="hr_kn" axis="0 1 0" range="-2.7929 -0.248282"/>
+            <geom material="BlackAbs" mesh="rear_left_lower_leg" class="visual"/>
+            <geom mesh="right_lower_leg_collision" class="collision"/>
+            <geom name="HR" class="foot"/>
+          </body>
+        </body>
+      </body>
+      <body name="arm_link_sh0" pos="0.292 0 0.188">
+        <inertial pos="-0.0123727 -4.52114e-05 -0.021032" quat="0.707107 0.707107 0 0" mass="2.3364"
+          diaginertia="0.0090143 0.00778748 0.0058351"/>
+        <joint name="arm_sh0" axis="0 0 1" range="-2.61799 3.14159"/>
+        <geom material="BlackAbs" mesh="arm_link_sh0" class="visual" rgba=".1 .1 .1 1"/>
+        <geom class="collision" mesh="arm_link_sh0_base_coll"/>
+        <geom class="collision" mesh="arm_link_sh0_left_motor_coll"/>
+        <geom class="collision" mesh="arm_link_sh0_right_motor_coll"/>
+        <body name="arm_link_sh1">
+          <inertial pos="2.41764e-05 2.41161e-06 -1.00591e-05" quat="1 1 -1 1" mass="0.2596"
+            diaginertia="0.00020385 0.000202928 0.000170786"/>
+          <joint name="arm_sh1" axis="0 1 0" range="-3.14159 0.523599"/>
+          <geom mesh="arm_link_sh1_0" material="wrap" class="visual"/>
+          <geom mesh="arm_link_sh1_1" material="BlackAbs" class="visual"/>
+          <body name="arm_link_hr0">
+            <inertial pos="0.17047 -0.0019251 4.48389e-05" quat="0 1 0 1" mass="1e-06"
+              diaginertia="1.16111e-08 1.14871e-08 6.31263e-10"/>
+            <geom class="collision" mesh="arm_link_hr0_coll"/>
+            <body name="arm_link_el0" pos="0.3385 0 0">
+              <inertial pos="0.0553741 0.000236034 0.048272" quat="1 1 1 1" mass="0.725"
+                diaginertia="0.00200479 0.00197228 0.000821537"/>
+              <joint name="arm_el0" axis="0 1 0" range="0 3.14159"/>
+              <geom material="BlackAbs" mesh="arm_link_el0" class="visual"/>
+              <geom mesh="arm_link_el0_coll" class="collision"/>
+              <body name="arm_link_el1" pos="0.4033 0 0.075">
+                <inertial pos="-0.125784 -0.0136845 0.000101579" quat="0 1 0 1" mass="0.725"
+                  diaginertia="0.00451592 0.00440245 0.000625481"/>
+                <joint name="arm_el1" axis="1 0 0" range="-2.79253 2.79253"/>
+                <geom mesh="arm_link_el1_0" material="wrap" class="visual"/>
+                <geom mesh="arm_link_el1_1" material="BlackAbs" class="visual"/>
+                <geom class="collision" mesh="arm_link_el1_main_coll"/>
+                <geom class="collision" mesh="arm_link_el1_lip_coll"/>
+                <body name="arm_link_wr0">
+                  <inertial pos="0.00821068 -0.012051 3.14348e-05" quat="1 1 -1 1" mass="0.98"
+                    diaginertia="0.00123549 0.000985132 0.000891615"/>
+                  <joint name="arm_wr0" axis="0 1 0" range="-1.8326 1.8326"/>
+                  <geom mesh="arm_link_wr0_0" material="wrap" class="visual"/>
+                  <geom mesh="arm_link_wr0_1" material="BlackAbs" class="visual"/>
+                  <geom class="collision" mesh="arm_link_wr0_coll"/>
+                  <body name="arm_link_wr1">
+                    <inertial pos="0.125168 0.000101374 -0.013998" quat="1 1 1 1" mass="0.785"
+                      diaginertia="0.00176281 0.00168181 0.000767414"/>
+                    <joint name="arm_wr1" axis="1 0 0" range="-2.87979 2.87979"/>
+                    <geom mesh="arm_link_wr1_0" material="wrap" class="visual"/>
+                    <geom mesh="arm_link_wr1_1" material="BlackAbs" class="visual"/>
+                    <geom class="collision" mesh="arm_link_wr1_coll"/>
+                    <!-- Fixed jaw: a flat box spanning the middle + front jaw meshes (x 0.146-0.236), with
+                         four 6 mm spheres on its corners forming the gripping face (z = -0.036); the box sits
+                         2 mm behind them as a backstop. Primitives instead of the jaw meshes' convex hulls
+                         (whose slanted faces squeeze a held object sideways), and corner spheres because
+                         mujoco_warp returns a single contact per box-box pair, which lets a held cube
+                         pivot out of the jaws. -->
+                    <geom name="gripper_jaw_pad" class="collision" type="box" size="0.045 0.038 0.012" pos="0.191 0 -0.050"/>
+                    <geom name="gripper_jaw_tip0" class="collision" type="sphere" size="0.006" pos="0.16 -0.028 -0.042"/>
+                    <geom name="gripper_jaw_tip1" class="collision" type="sphere" size="0.006" pos="0.16 0.028 -0.042"/>
+                    <geom name="gripper_jaw_tip2" class="collision" type="sphere" size="0.006" pos="0.222 -0.028 -0.042"/>
+                    <geom name="gripper_jaw_tip3" class="collision" type="sphere" size="0.006" pos="0.222 0.028 -0.042"/>
+                    <camera name="hand" class="spot_cam_hand"/>
+                    <!-- Grasp point: centre of a 5 cm object held between the jaws, i.e. 25 mm
+                         above the fixed jaw pad (top face at z = -0.036). -->
+                    <site name="grasp" pos="0.205 0 -0.011" size="0.008" group="4" rgba="0 1 0 0.5"/>
+                    <!-- Moving jaw (arm_f1x). Origin/axis/limits/effort and inertia from the
+                         URDF's arm0_f1x / arm0_link_fngr (commented out there). 0 = closed,
+                         -1.5708 = fully open. -->
+                    <body name="arm_link_fngr" pos="0.11745 0 0.01482">
+                      <inertial pos="0.03565178 0.000672 -0.01227516" mass="0.22383315"
+                        fullinertia="0.00025226 0.00048453 0.00059145 -0.00000536 -0.00015067 0.00000184"/>
+                      <joint name="arm_f1x" axis="0 1 0" range="-1.5708 0"/>
+                      <geom mesh="arm_link_fngr_0" material="wrap" class="visual"/>
+                      <geom mesh="arm_link_fngr_1" material="BlackAbs" class="visual"/>
+                      <geom name="gripper_hinge_left" class="collision" mesh="left_hinge_coll"/>
+                      <geom name="gripper_hinge_right" class="collision" mesh="right_hinge_coll"/>
+                      <!-- Moving jaw: same construction on the finger's underside (x 0.035-0.125);
+                           gripping face at z = -0.052, flush with the fixed jaw's when closed. -->
+                      <geom name="gripper_finger_pad" class="collision" type="box" size="0.045 0.038 0.010" pos="0.080 0 -0.040"/>
+                      <geom name="gripper_finger_tip0" class="collision" type="sphere" size="0.006" pos="0.05 -0.028 -0.046"/>
+                      <geom name="gripper_finger_tip1" class="collision" type="sphere" size="0.006" pos="0.05 0.028 -0.046"/>
+                      <geom name="gripper_finger_tip2" class="collision" type="sphere" size="0.006" pos="0.112 -0.028 -0.046"/>
+                      <geom name="gripper_finger_tip3" class="collision" type="sphere" size="0.006" pos="0.112 0.028 -0.046"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="body" body2="fl_uleg"/>
+    <exclude body1="body" body2="fr_uleg"/>
+    <exclude body1="body" body2="hl_uleg"/>
+    <exclude body1="body" body2="hr_uleg"/>
+    <!-- Shoulder housing sits on the body; only filtered automatically while the
+         base is floating (parent-child), not when it is welded to the world. -->
+    <exclude body1="body" body2="arm_link_sh0"/>
+  </contact>
+</mujoco>

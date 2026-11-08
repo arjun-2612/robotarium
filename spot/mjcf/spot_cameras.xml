@@ -1,0 +1,46 @@
+<!--
+  Spot camera extrinsics + intrinsics, included by spot_with_arm.xml.
+
+  Each camera is a default class carrying its full pose (relative to its parent
+  body) and field of view; spot_with_arm.xml only places a named <camera> with
+  that class on the right body. To re-calibrate against a real robot, edit this
+  file only.
+
+  MuJoCo cameras look along their local -z axis with +y up, so poses are given
+  as xyaxes = (image-right axis, image-up axis), both in the parent-body frame.
+
+  Values are nominal, not a hardware calibration. Replace them with the frames
+  reported by the Spot SDK frame tree
+  (frontleft_fisheye / frontright_fisheye -> body, hand_color_image_sensor -> hand)
+  before sim-to-real transfer.
+
+    frontleft / frontright  parent: body          The front stereo pair. Mounted
+                                                   on the nose, cross-eyed (each
+                                                   yawed 20 deg toward the
+                                                   opposite side) and pitched 40
+                                                   deg down. Real sensors are
+                                                   ~130 deg fisheye; rendered
+                                                   here as a 100 deg pinhole.
+    hand                    parent: arm_link_wr1  Gripper camera. Sits in the
+                                                   palm under the moving jaw,
+                                                   looks along the gripper +x
+                                                   (approach) axis, tilted 10 deg
+                                                   toward the fixed jaw. ~60 x 46
+                                                   deg FOV, like the hand color
+                                                   camera.
+-->
+<mujoco>
+  <default>
+    <default class="spot_cam_frontleft">
+      <camera pos="0.415 0.037 -0.010" xyaxes="-0.3420 -0.9397 0 0.6040 -0.2198 0.7660" fovy="100"
+        resolution="640 480"/>
+    </default>
+    <default class="spot_cam_frontright">
+      <camera pos="0.415 -0.037 -0.010" xyaxes="0.3420 -0.9397 0 0.6040 0.2198 0.7660" fovy="100"
+        resolution="640 480"/>
+    </default>
+    <default class="spot_cam_hand">
+      <camera pos="0.160 0 -0.022" xyaxes="0 -1 0 0.1736 0 0.9848" fovy="46" resolution="640 480"/>
+    </default>
+  </default>
+</mujoco>
