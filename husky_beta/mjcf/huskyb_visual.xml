@@ -1,0 +1,243 @@
+<mujoco model="huskyb_hardware_viz">
+  <compiler angle="radian" meshdir="."/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <default>
+    <default class="huskyb">
+      <joint type="hinge" limited="true" damping="0.0" frictionloss="0.0" armature="0.0"/>
+      <position forcerange="-9.9 9.9"/>
+
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+
+      <default class="collision">
+        <geom type="mesh" contype="0" conaffinity="0" group="3" friction="1.0 0.005 0.0001"/>
+      </default>
+
+    </default>
+  </default>
+
+  <asset>
+    <!-- Body -->
+    <mesh name="bodyBase" file="meshes/bodyBase.STL"/>
+    <!-- FR -->
+    <mesh name="hipLinkFR" file="meshes/hipLinkFR.STL"/>
+    <mesh name="ulegLinkR_fr" file="meshes/ulegLinkR.STL"/>
+    <mesh name="llegLinkR_fr" file="meshes/llegLinkR.STL"/>
+    <mesh name="ankleLinkR_fr" file="meshes/ankleLinkR.STL"/>
+    <mesh name="footEndR_fr" file="meshes/footEndR.STL"/>
+    <!-- BR -->
+    <mesh name="hipLinkBR" file="meshes/hipLinkBR.STL"/>
+    <mesh name="ulegLinkR_br" file="meshes/ulegLinkR.STL"/>
+    <mesh name="llegLinkR_br" file="meshes/llegLinkR.STL"/>
+    <mesh name="ankleLinkR_br" file="meshes/ankleLinkR.STL"/>
+    <mesh name="footEndR_br" file="meshes/footEndR.STL"/>
+    <!-- FL -->
+    <mesh name="hipLinkFL" file="meshes/hipLinkFL.STL"/>
+    <mesh name="ulegLinkL_fl" file="meshes/ulegLinkL.STL"/>
+    <mesh name="llegLinkL_fl" file="meshes/llegLinkL.STL"/>
+    <mesh name="ankleLinkL_fl" file="meshes/ankleLinkL.STL"/>
+    <mesh name="footEndL_fl" file="meshes/footEndL.STL"/>
+    <!-- BL -->
+    <mesh name="hipLinkBL" file="meshes/hipLinkBL.STL"/>
+    <mesh name="ulegLinkL_bl" file="meshes/ulegLinkL.STL"/>
+    <mesh name="llegLinkL_bl" file="meshes/llegLinkL.STL"/>
+    <mesh name="ankleLinkL_bl" file="meshes/ankleLinkL.STL"/>
+    <mesh name="footEndL_bl" file="meshes/footEndL.STL"/>
+  </asset>
+
+  <worldbody>
+    <light name="spotlight" mode="targetbodycom" target="body" pos="0 -2 3" cutoff="45"/>
+
+    <body name="body" pos="0 0 0.6" childclass="huskyb">
+      <inertial pos="0.04 0 -0.032" mass="2.24"
+                fullinertia="0.01436988 0.05475983 0.04605215 0.00019127 -0.00302207 -0.00005242"/>
+      <!-- <freejoint/> -->
+      <geom name="body_geom" mesh="bodyBase" rgba="0.05 0.05 0.05 1" class="visual"/>
+      <geom mesh="bodyBase" class="collision" name="body_geom_col"/>
+
+      <!-- ======================= Front Right (FR) ======================= -->
+      <body name="fr_hip" pos="0.19869377 -0.046563903 0.064964161">
+        <joint name="fr_hx" axis="1 0 0" range="-1.57 0.1832596" frictionloss="0.6347" armature="0.001"/>
+        <inertial pos="-0.00111577 -0.020428436 -0.000048246" mass="0.025" fullinertia="0.00001135 0.00000916 0.00001585 0.00000438 0 0"/>
+        <geom name="fr_hip_geom" mesh="hipLinkFR" rgba="0.25 0 0 1" class="visual"/>
+        <geom mesh="hipLinkFR" class="collision" name="fr_hip_geom_col"/>
+
+        <body name="fr_uleg" pos="-0.018589825 -0.045362092 0.000107112">
+          <joint name="fr_hy" axis="0 -1 0" range="-0.1832596 1.57" frictionloss="0.6098" armature="0.001"/>
+          <inertial pos="-0.000019620 -0.039246628 -0.130866841" mass="0.6355" fullinertia="0.00468322 0.00435531 0.00046216 -0.00000018 -0.00000055 0.00078222"/>
+          <geom name="fr_uleg_geom" mesh="ulegLinkR_fr" rgba="0.2 0.2 0.2 1" class="visual"/>
+          <geom mesh="ulegLinkR_fr" class="collision" name="fr_uleg_geom_col"/>
+
+          <body name="fr_lleg" pos="0.000000612 0.000412272 -0.174599513">
+            <joint name="fr_kn" axis="0 -1 0" range="-0.872665 0.872665" frictionloss="0.6244" armature="0.001"/>
+            <inertial pos="-0.114544714 0.010589168 0.000034048" mass="0.039" fullinertia="0.00000272 0.00057047 0.00057047 -0.00000118 0 0"/>
+            <geom name="fr_lleg_geom" mesh="llegLinkR_fr" rgba="0.2 0.2 0.2 1" class="visual"/>
+            <geom mesh="llegLinkR_fr" class="collision" name="fr_lleg_geom_col"/>
+
+            <body name="fr_ankle" pos="-0.322447945 0.003 0.000315159">
+              <joint name="fr_ank" axis="0 -1 0" range="-0.872665 0.872665"/>
+              <inertial pos="-0.0043 -0.0042 0.0187" mass="0.03515" fullinertia="0.00004590 0.00004647 0.00000450 0.00000005 -0.00000021 0.00000004"/>
+              <geom name="fr_ankle_geom" mesh="ankleLinkR_fr" rgba="0.25 0 0 1" class="visual"/>
+              <geom mesh="ankleLinkR_fr" class="collision" name="fr_ankle_geom_col"/>
+
+              <body name="fr_foot" pos="-0.020035707 0.0043 -0.143949902">
+                <inertial pos="0.015841582 0 0.029645466" mass="0.0245" fullinertia="0.00001288 0.00001535 0.00000484 0 0.00000023 0.00000004"/>
+                <geom name="fr_foot_geom" mesh="footEndR_fr" rgba="0.25 0 0 1" class="visual"/>
+                <geom mesh="footEndR_fr" class="collision" name="fr_foot_geom_col"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ======================= Back Right (BR) ======================= -->
+      <body name="br_hip" pos="-0.207794858 -0.043523327 0.064964161">
+        <joint name="br_hx" axis="1 0 0" range="-1.57 0.1832596" frictionloss="0.6347" armature="0.001"/>
+        <inertial pos="0.000810047 -0.020442842 -0.000048262" mass="0.025" fullinertia="0.00001135 0.00000916 0.00001585 0.00000438 0 0"/>
+        <geom name="br_hip_geom" mesh="hipLinkBR" rgba="0.25 0 0 1" class="visual"/>
+        <geom mesh="hipLinkBR" class="collision" name="br_hip_geom_col"/>
+
+        <body name="br_uleg" pos="0.017909153 -0.045362092 0.000107757">
+          <joint name="br_hy" axis="0 -1 0" range="-0.1832596 1.57" frictionloss="0.6098" armature="0.001"/>
+          <inertial pos="-0.000019620 -0.039246628 -0.130866841" mass="0.6355" fullinertia="0.00468322 0.00435531 0.00046216 -0.00000018 -0.00000055 0.00078222"/>
+          <geom name="br_uleg_geom" mesh="ulegLinkR_br" rgba="0.2 0.2 0.2 1" class="visual"/>
+          <geom mesh="ulegLinkR_br" class="collision" name="br_uleg_geom_col"/>
+
+          <body name="br_lleg" pos="0.000000612 0.000412272 -0.174599513">
+            <joint name="br_kn" axis="0 -1 0" range="-0.872665 0.872665" frictionloss="0.6244" armature="0.001"/>
+            <inertial pos="-0.114544714 0.010589168 0.000034048" mass="0.039" fullinertia="0.00000272 0.00057047 0.00057047 -0.00000118 0 0"/>
+            <geom name="br_lleg_geom" mesh="llegLinkR_br" rgba="0.2 0.2 0.2 1" class="visual"/>
+            <geom mesh="llegLinkR_br" class="collision" name="br_lleg_geom_col"/>
+
+            <body name="br_ankle" pos="-0.322447945 0.003 0.000315159">
+              <joint name="br_ank" axis="0 -1 0" range="-0.872665 0.872665"/>
+              <inertial pos="-0.0043 -0.0042 0.0187" mass="0.03515" fullinertia="0.00004590 0.00004647 0.00000450 0.00000005 -0.00000021 0.00000004"/>
+              <geom name="br_ankle_geom" mesh="ankleLinkR_br" rgba="0.25 0 0 1" class="visual"/>
+              <geom mesh="ankleLinkR_br" class="collision" name="br_ankle_geom_col"/>
+
+              <body name="br_foot" pos="-0.020035707 0.0043 -0.143949902">
+                <inertial pos="0.015841582 0 0.029645466" mass="0.0245" fullinertia="0.00001288 0.00001535 0.00000484 0 0.00000023 0.00000004"/>
+                <geom name="br_foot_geom" mesh="footEndR_br" rgba="0.25 0 0 1" class="visual"/>
+                <geom mesh="footEndR_br" class="collision" name="br_foot_geom_col"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ======================= Front Left (FL) ======================= -->
+      <body name="fl_hip" pos="0.199366963 0.043433328 0.064964161">
+        <joint name="fl_hx" axis="1 0 0" range="-0.1832596 1.57" frictionloss="0.6347" armature="0.001"/>
+        <inertial pos="0.000810047 0.020442842 -0.000048262" mass="0.025" fullinertia="0.00001135 0.00000916 0.00001585 -0.00000438 0 0"/>
+        <geom name="fl_hip_geom" mesh="hipLinkFL" rgba="0.25 0 0 1" class="visual"/>
+        <geom mesh="hipLinkFL" class="collision" name="fl_hip_geom_col"/>
+
+        <body name="fl_uleg" pos="-0.018589825 0.045362092 0.000107112">
+          <joint name="fl_hy" axis="0 -1 0" range="-0.1832596 1.57" frictionloss="0.6098" armature="0.001"/>
+          <inertial pos="-0.000019620 0.039246628 -0.130866841" mass="0.6355" fullinertia="0.00468322 0.00435531 0.00046216 -0.00000018 0.00000055 -0.00078222"/>
+          <geom name="fl_uleg_geom" mesh="ulegLinkL_fl" rgba="0.2 0.2 0.2 1" class="visual"/>
+          <geom mesh="ulegLinkL_fl" class="collision" name="fl_uleg_geom_col"/>
+
+          <body name="fl_lleg" pos="0.000000612 0.000412272 -0.174599513">
+            <joint name="fl_kn" axis="0 -1 0" range="-0.872665 0.872665" frictionloss="0.6244" armature="0.001"/>
+            <inertial pos="-0.114544714 -0.010589168 0.000034048" mass="0.039" fullinertia="0.00000272 0.00057047 0.00057047 -0.00000118 0 0"/>
+            <geom name="fl_lleg_geom" mesh="llegLinkL_fl" rgba="0.2 0.2 0.2 1" class="visual"/>
+            <geom mesh="llegLinkL_fl" class="collision" name="fl_lleg_geom_col"/>
+
+            <body name="fl_ankle" pos="-0.322447945 -0.003 0.000315159">
+              <joint name="fl_ank" axis="0 -1 0" range="-0.872665 0.872665"/>
+              <inertial pos="-0.0043 -0.0042 0.0187" mass="0.03515" fullinertia="0.00004590 0.00004647 0.00000450 0.00000005 -0.00000021 0.00000004"/>
+              <geom name="fl_ankle_geom" mesh="ankleLinkL_fl" rgba="0.25 0 0 1" class="visual"/>
+              <geom mesh="ankleLinkL_fl" class="collision" name="fl_ankle_geom_col"/>
+
+              <body name="fl_foot" pos="-0.020035707 -0.0043 -0.143949902">
+                <inertial pos="0.015841582 0 0.029645466" mass="0.0245" fullinertia="0.00001288 0.00001535 0.00000484 0 0.00000023 -0.00000004"/>
+                <geom name="fl_foot_geom" mesh="footEndL_fl" rgba="0.25 0 0 1" class="visual"/>
+                <geom mesh="footEndL_fl" class="collision" name="fl_foot_geom_col"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ======================= Back Left (BL) ======================= -->
+      <body name="bl_hip" pos="-0.207121666 0.046473904 0.064964161">
+        <joint name="bl_hx" axis="1 0 0" range="-0.1832596 1.57" frictionloss="0.6347" armature="0.001"/>
+        <inertial pos="0.000810047 0.020442842 -0.000048262" mass="0.025" fullinertia="0.00001135 0.00000916 0.00001585 -0.00000438 0 0"/>
+        <geom name="bl_hip_geom" mesh="hipLinkBL" rgba="0.25 0 0 1" class="visual"/>
+        <geom mesh="hipLinkBL" class="collision" name="bl_hip_geom_col"/>
+
+        <body name="bl_uleg" pos="0.018589825 0.045362092 0.000107112">
+          <joint name="bl_hy" axis="0 -1 0" range="-0.1832596 1.57" frictionloss="0.6098" armature="0.001"/>
+          <inertial pos="0.000019620 0.039246628 -0.130866841" mass="0.6355" fullinertia="0.00468322 0.00435531 0.00046216 -0.00000018 0.00000055 -0.00078222"/>
+          <geom name="bl_uleg_geom" mesh="ulegLinkL_bl" rgba="0.2 0.2 0.2 1" class="visual"/>
+          <geom mesh="ulegLinkL_bl" class="collision" name="bl_uleg_geom_col"/>
+
+          <body name="bl_lleg" pos="0.000000612 0.000412272 -0.174599513">
+            <joint name="bl_kn" axis="0 -1 0" range="-0.872665 0.872665" frictionloss="0.6244" armature="0.001"/>
+            <inertial pos="-0.114544714 -0.010589168 0.000034048" mass="0.039" fullinertia="0.00000272 0.00057047 0.00057047 -0.00000118 0 0"/>
+            <geom name="bl_lleg_geom" mesh="llegLinkL_bl" rgba="0.2 0.2 0.2 1" class="visual"/>
+            <geom mesh="llegLinkL_bl" class="collision" name="bl_lleg_geom_col"/>
+
+            <body name="bl_ankle" pos="-0.322447945 -0.003 0.000315159">
+              <joint name="bl_ank" axis="0 -1 0" range="-0.872665 0.872665"/>
+              <inertial pos="-0.0043 -0.0042 0.0187" mass="0.03515" fullinertia="0.00004590 0.00004647 0.00000450 0.00000005 -0.00000021 0.00000004"/>
+              <geom name="bl_ankle_geom" mesh="ankleLinkL_bl" rgba="0.25 0 0 1" class="visual"/>
+              <geom mesh="ankleLinkL_bl" class="collision" name="bl_ankle_geom_col"/>
+
+              <body name="bl_foot" pos="-0.020035707 -0.0043 -0.143949902">
+                <inertial pos="0.015841582 0 0.029645466" mass="0.0245" fullinertia="0.00001288 0.00001535 0.00000484 0 0.00000023 -0.00000004"/>
+                <geom name="bl_foot_geom" mesh="footEndL_bl" rgba="0.25 0 0 1" class="visual"/>
+                <geom mesh="footEndL_bl" class="collision" name="bl_foot_geom_col"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="fr_ank" joint2="fr_kn" polycoef="0 -1 0 0 0"/>
+    <joint joint1="br_ank" joint2="br_kn" polycoef="0 -1 0 0 0"/>
+    <joint joint1="fl_ank" joint2="fl_kn" polycoef="0 -1 0 0 0"/>
+    <joint joint1="bl_ank" joint2="bl_kn" polycoef="0 -1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <!-- FR -->
+    <position name="act_fr_hx" joint="fr_hx" kp="35.0" kv="1.0"/>
+    <position name="act_fr_hy" joint="fr_hy" kp="35.0" kv="1.0"/>
+    <position name="act_fr_kn" joint="fr_kn" kp="40.0" kv="1.25"/>
+    <!-- BR -->
+    <position name="act_br_hx" joint="br_hx" kp="35.0" kv="1.0"/>
+    <position name="act_br_hy" joint="br_hy" kp="35.0" kv="1.0"/>
+    <position name="act_br_kn" joint="br_kn" kp="40.0" kv="1.25"/>
+    <!-- FL -->
+    <position name="act_fl_hx" joint="fl_hx" kp="35.0" kv="1.0"/>
+    <position name="act_fl_hy" joint="fl_hy" kp="35.0" kv="1.0"/>
+    <position name="act_fl_kn" joint="fl_kn" kp="40.0" kv="1.25"/>
+    <!-- BL -->
+    <position name="act_bl_hx" joint="bl_hx" kp="35.0" kv="1.0"/>
+    <position name="act_bl_hy" joint="bl_hy" kp="35.0" kv="1.0"/>
+    <position name="act_bl_kn" joint="bl_kn" kp="40.0" kv="1.25"/>
+  </actuator>
+
+  <keyframe>
+    <key 
+      name="walk" 
+      qpos="0 0.698132 0.4 -0.4 0 0.698132 0.4 -0.4 0 0.698132 0.4 -0.4 0 0.698132 0.4 -0.4" 
+      ctrl="0 0.698132 0.4 0 0.698132 0.4 0 0.698132 0.4 0 0.698132 0.4"
+    />
+
+    <key 
+      name="flight" 
+      qpos="-1.57 0.698132 0.4 -0.4 -1.57 0.698132 0.4 -0.4 1.57 0.698132 0.4 -0.4 1.57 0.698132 0.4 -0.4" 
+      ctrl="-1.57 0.698132 0.4 -1.57 0.698132 0.4 1.57 0.698132 0.4 1.57 0.698132 0.4"
+    />
+  </keyframe>
+</mujoco>
+
+<!-- For walk: 0 0 0.47 1 0 0 0
+For flight: 0 0 0.19 1 0 0 0 -->

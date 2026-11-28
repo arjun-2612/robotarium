@@ -4,27 +4,19 @@ Collection of robot descriptions for all robots. Contains URDF, MJCF, and USD fo
 
 ```
 robotarium/
-└── cobra/
+└── husky-b/
     ├── urdf/
-    │   ├── cobra.urdf.xacro
-    │   ├── cobra.urdf
+    │   ├── huskyb.urdf
     │   └── assets/
     │       ├── bodyModule.dae
     │       └── ...
     ├── mjcf/
-    │   ├── cobra.xml
+    │   ├── huskyb.xml
     │   ├── scene.xml
     │   └── assets/
     │       ├── bodyModule_0.obj
     │       └── ...
-    ├── usd/
-    │   ├── cobra.usda
-    │   └── configuration/
-    │       ├── cobra_base.usdc
-    │       ├── cobra_physics.usda
-    │       ├── cobra_robot.usda
-    │       └── cobra_sensor.usda
-    ├── husky-b/
+    ├── spot/
     │   └── ...
     └── ...
 ```

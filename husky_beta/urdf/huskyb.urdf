@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="huskyb">
+
+<!--for the Body, the inertiaFrame is the body frame. The meshes and collision frame are relative to this -->
+  <link name="body">
+    <inertial>
+      <origin xyz="0.04 0 -0.032" rpy="0 0 0" />
+      <mass value="3.24" />
+      <inertia ixx="0.02079" ixy="0.00027672" ixz="-0.00437153"
+              iyy="0.07921"  iyz="-0.00007582"
+              izz="0.06661" />
+    </inertial>
+    <visual>
+      <origin xyz="0.002 0 0.0098" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bodyBase.dae" />
+      </geometry>
+    </visual>
+    <!--this is the top collision box-->
+    <collision>
+      <origin xyz="0 0 -0.032" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bodyBase.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!--Front Right Leg-->
+  <joint name="fr_hx" type="revolute">
+    <origin xyz="0.19869377 -0.046563903 0.034964161" rpy="0 0 0" />
+    <parent link="body" />
+    <child link="fr_hip" />
+    <axis xyz="1 0 0" /> 
+    <limit lower="-1.57" upper="0.1832596" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="fr_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/hipLinkFR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.00111577 -0.020428436 -0.000048246" rpy="0 0 0" />
+      <mass value="0.025" />
+      <inertia ixx="0.00001135" ixy="0.00000438" ixz="0" iyy="0.00000916" iyz="0" izz="0.00001585" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hipLinkFR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fr_hy" type="revolute">
+    <origin xyz="-0.018589825 -0.045362092 0.000107112" rpy="0 0 0" />
+    <parent link="fr_hip" />
+    <child link="fr_uleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit upper="1.57" lower="-0.1832596" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="fr_uleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ulegLinkR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.000019620 -0.039246628 -0.130866841" rpy="0 0 0" />
+      <mass value="0.6355" />
+      <inertia ixx="0.00468322" ixy="-0.00000018" ixz="-0.00000055" iyy="0.00435531" iyz="0.00078222" izz="0.00046216" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ulegLinkR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <!--Note you have some translation value from hip to knee due to Knee joint being on a part and 
+  the Hip-Sagital being on the motor so there is like 50micrometer difference-->
+  <joint name="fr_kn" type="revolute">
+    <origin xyz="0.000000612 0.000412272 -0.174599513" rpy="0 0 0" />
+    <parent link="fr_uleg" />
+    <child link="fr_lleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="fr_lleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/llegLinkR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.114544714 0.010589168 0.000034048" rpy="0 0 0" />
+      <mass value="0.039" />
+      <inertia ixx="0.00000272" ixy="-0.00000118" ixz="0" iyy="0.00057047" iyz="0" izz="0.00057047" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/llegLinkR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fr_ank" type="revolute">
+    <origin xyz="-0.322447945 0.003  0.000315159" rpy="0 0 0" />
+    <parent link="fr_lleg" />
+    <child link="fr_ankle" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+    <mimic joint="fr_kn" multiplier="-1" offset="0" />
+  </joint>
+  <link name="fr_ankle">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ankleLinkR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0043 -0.0042 0.0187" rpy="0 0 0" />
+      <mass value="0.03515" />
+      <inertia ixx="0.00004590" ixy="0.00000005" ixz="-0.00000021" iyy="0.00004647" iyz="0.00000004" izz="0.00000450" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ankleLinkR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fr_fe" type="fixed">
+    <origin xyz="-0.020035707 0.0043  -0.143949902" rpy="0 0 0" />
+    <parent link="fr_ankle" />
+    <child link="fr_foot" />
+    <axis xyz="0 0 0" /> 
+  </joint>
+  <link name="fr_foot">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/footEndR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.015841582 0 0.029645466" rpy="0 0 0" />
+      <mass value="0.0245" />
+      <inertia ixx="0.00001288" ixy="0" ixz="0.00000023" iyy="0.00001535" iyz="0.00000004" izz="0.00000484" />
+    </inertial>
+    <collision>
+      <origin xyz="0.0 0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/footEndR.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!--Back Right Leg-->
+  <joint name="br_hx" type="revolute">
+    <origin xyz="-0.207794858 -0.043523327 0.034971341" rpy="0 0 0" />
+    <parent link="body" />
+    <child link="br_hip" />
+    <axis xyz="1 0 0" /> 
+    <limit lower="-1.57" upper="0.1832596" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="br_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/hipLinkBR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.000810047 -0.020442842 -0.000048262" rpy="0 0 0" />
+      <mass value="0.025" />
+      <inertia ixx="0.00001135" ixy="0.00000438" ixz="0" iyy="0.00000916" iyz="0" izz="0.00001585" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hipLinkBR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="br_hy" type="revolute">
+    <origin xyz="0.017909153 -0.045362092 0.000107757" rpy="0 0 0" />
+    <parent link="br_hip" />
+    <child link="br_uleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit upper="1.57" lower="-0.1832596" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="br_uleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ulegLinkR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.000019620 -0.039246628 -0.130866841" rpy="0 0 0" />
+      <mass value="0.6355" />
+      <inertia ixx="0.00468322" ixy="-0.00000018" ixz="-0.00000055" iyy="0.00435531" iyz="0.00078222" izz="0.00046216" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ulegLinkR.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!--Note you have some translation value from hip to knee due to
+  Knee joint being on a part and the HipSagital being on the motor
+  so there is like 50micrometer difference-->
+  <joint name="br_kn" type="revolute">
+    <origin xyz="0.000000612 0.000412272 -0.174599513" rpy="0 0 0" />
+    <parent link="br_uleg" />
+    <child link="br_lleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="br_lleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/llegLinkR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.114544714 0.010589168 0.000034048" rpy="0 0 0" />
+      <mass value="0.039" />
+      <inertia ixx="0.00000272" ixy="-0.00000118" ixz="0" iyy="0.00057047" iyz="0" izz="0.00057047" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/llegLinkR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="br_ank" type="revolute">
+    <origin xyz="-0.322447945 0.003  0.000315159" rpy="0 0 0" />
+    <parent link="br_lleg" />
+    <child link="br_ankle" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+    <mimic joint="br_kn" multiplier="-1" offset="0" />
+  </joint>
+  <link name="br_ankle">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ankleLinkR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0043 -0.0042 0.0187" rpy="0 0 0" />
+      <mass value="0.03515" />
+      <inertia ixx="0.00004590" ixy="0.00000005" ixz="-0.00000021" iyy="0.00004647" iyz="0.00000004" izz="0.00000450" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ankleLinkR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="br_fe" type="fixed">
+    <origin xyz="-0.020035707 0.0043  -0.143949902" rpy="0 0 0" />
+    <parent link="br_ankle" />
+    <child link="br_foot" />
+    <axis xyz="0 0 0" /> 
+  </joint>
+  <link name="br_foot">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/footEndR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.015841582 0 0.029645466" rpy="0 0 0" />
+      <mass value="0.0245" />
+      <inertia ixx="0.00001288" ixy="0" ixz="0.00000023" iyy="0.00001535" iyz="0.00000004" izz="0.00000484" />
+    </inertial>
+    <collision>
+      <origin xyz="0.0 0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/footEndR.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+<!--Front Left Leg-->
+  <joint name="fl_hx" type="revolute">
+    <origin xyz="0.199366963 0.043433328 0.035176669" rpy="0 0 0" />
+    <parent link="body" />
+    <child link="fl_hip" />
+    <axis xyz="1 0 0" /> 
+    <limit lower="-0.1832596" upper="1.57" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="fl_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/hipLinkFL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.000810047 0.020442842 -0.000048262" rpy="0 0 0" />
+      <mass value="0.025" />
+      <inertia ixx="0.00001135" ixy="-0.00000438" ixz="0" iyy="0.00000916" iyz="0" izz="0.00001585" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hipLinkFL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fl_hy" type="revolute">
+    <origin xyz="-0.018589825 0.045362092 0.000107112" rpy="0 0 0" />
+    <parent link="fl_hip" />
+    <child link="fl_uleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit upper="1.57" lower="-0.1832596" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="fl_uleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ulegLinkL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.000019620 0.039246628 -0.130866841" rpy="0 0 0" />
+      <mass value="0.6355" />
+      <inertia ixx="0.00468322" ixy="-0.00000018" ixz="0.00000055" iyy="0.00435531" iyz="-0.00078222" izz="0.00046216" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ulegLinkL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <!--Note you have some translation value from hip to knee due to Knee joint being on a part and 
+  the Hip-Sagital being on the motor so there is like 50micrometer difference-->
+  <joint name="fl_kn" type="revolute">
+    <origin xyz="0.000000612 0.000412272 -0.174599513" rpy="0 0 0" />
+    <parent link="fl_uleg" />
+    <child link="fl_lleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="fl_lleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/llegLinkL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.114544714 -0.010589168 0.000034048" rpy="0 0 0" />
+      <mass value="0.039" />
+      <inertia ixx="0.00000272" ixy="-0.00000118" ixz="0" iyy="0.00057047" iyz="0" izz="0.00057047" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/llegLinkL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fl_ank" type="revolute">
+    <origin xyz="-0.322447945 -0.003 0.000315159" rpy="0 0 0" />
+    <parent link="fl_lleg" />
+    <child link="fl_ankle" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+    <mimic joint="fl_kn" multiplier="-1" offset="0" />
+  </joint>
+  <link name="fl_ankle">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ankleLinkL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0043 -0.0042 0.0187" rpy="0 0 0" />
+      <mass value="0.03515" />
+      <inertia ixx="0.00004590" ixy="0.00000005" ixz="-0.00000021" iyy="0.00004647" iyz="0.00000004" izz="0.00000450" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ankleLinkL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fl_fe" type="fixed">
+    <origin xyz="-0.020035707 -0.0043  -0.143949902" rpy="0 0 0" />
+    <parent link="fl_ankle" />
+    <child link="fl_foot" />
+    <axis xyz="0 0 0" /> 
+  </joint>
+  <link name="fl_foot">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/footEndL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.015841582 0 0.029645466" rpy="0 0 0" />
+      <mass value="0.0245" />
+      <inertia ixx="0.00001288" ixy="0" ixz="0.00000023" iyy="0.00001535" iyz="-0.00000004" izz="0.00000484" />
+    </inertial>
+    <collision>
+      <origin xyz="0.0 0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/footEndL.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!--Back left Leg-->
+  <joint name="bl_hx" type="revolute">
+    <origin xyz="-0.207121666 0.046473904 0.035183848" rpy="0 0 0" />
+    <parent link="body" />
+    <child link="bl_hip" />
+    <axis xyz="1 0 0" /> 
+    <limit lower="-0.1832596" upper="1.57" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="bl_hip">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/hipLinkBL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.000810047 0.020442842 -0.000048262" rpy="0 0 0" />
+      <mass value="0.025" />
+      <inertia ixx="0.00001135" ixy="-0.00000438" ixz="0" iyy="0.00000916" iyz="0" izz="0.00001585" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hipLinkBL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bl_hy" type="revolute">
+    <origin xyz="0.018589825 0.045362092 0.000107112" rpy="0 0 0" />
+    <parent link="bl_hip" />
+    <child link="bl_uleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit upper="1.57" lower="-0.1832596" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="bl_uleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ulegLinkL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.000019620 0.039246628 -0.130866841" rpy="0 0 0" />
+      <mass value="0.6355" />
+      <inertia ixx="0.00468322" ixy="-0.00000018" ixz="0.00000055" iyy="0.00435531" iyz="-0.00078222" izz="0.00046216" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ulegLinkL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <!--Note you have some translation value from hip to knee due to Knee joint being on a part and 
+  the Hip-Sagital being on the motor so there is like 50micrometer difference-->
+  <joint name="bl_kn" type="revolute">
+    <origin xyz="0.000000612 0.000412272 -0.174599513" rpy="0 0 0" />
+    <parent link="bl_uleg" />
+    <child link="bl_lleg" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+  </joint>
+  <link name="bl_lleg">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/llegLinkL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.114544714 -0.010589168 0.000034048" rpy="0 0 0" />
+      <mass value="0.039" />
+      <inertia ixx="0.00000272" ixy="-0.00000118" ixz="0" iyy="0.00057047" iyz="0" izz="0.00057047" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/llegLinkL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bl_ank" type="revolute">
+    <origin xyz="-0.322447945 -0.003 0.000315159" rpy="0 0 0" />
+    <parent link="bl_lleg" />
+    <child link="bl_ankle" />
+    <axis xyz="0 -1 0" /> 
+    <limit lower="-0.872665" upper="0.872665" effort="1000.0" velocity="1000.0" />
+    <mimic joint="bl_kn" multiplier="-1" offset="0" />
+  </joint>
+  <link name="bl_ankle">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ankleLinkL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0043 -0.0042 0.0187" rpy="0 0 0" />
+      <mass value="0.03515" />
+     <inertia ixx="0.00004590" ixy="0.00000005" ixz="-0.00000021" iyy="0.00004647" iyz="0.00000004" izz="0.00000450" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/ankleLinkL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bl_fe" type="fixed">
+    <origin xyz="-0.020035707 -0.0043  -0.143949902" rpy="0 0 0" />
+    <parent link="bl_ankle" />
+    <child link="bl_foot" />
+    <axis xyz="0 0 0" /> 
+  </joint>
+  <link name="bl_foot">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/footEndL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0.015841582 0 0.029645466" rpy="0 0 0" />
+      <mass value="0.0245" />
+      <inertia ixx="0.00001288" ixy="0" ixz="0.00000023" iyy="0.00001535" iyz="-0.00000004" izz="0.00000484" />
+    </inertial>
+    <collision>
+      <origin xyz="0.0 0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/footEndL.STL"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>
